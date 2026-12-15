@@ -7,6 +7,7 @@ import PatientPanel from './modules/patient/PatientPanel.jsx'
 import DocumentPanel from './modules/document/DocumentPanel.jsx'
 import OrderPanel from './modules/OrderPanel.jsx'
 import SettingPanel from './modules/setting/SettingPanel.jsx'
+import FinancePanel from './modules/finance/FinancePanel.jsx'
 import PlaceholderPanel from './modules/PlaceholderPanel.jsx'
 
 // ข้อมูลผู้ใช้ตัวอย่าง (mock) — ภายหลังจะดึงจากระบบ login
@@ -27,6 +28,7 @@ const modules = {
   xray: (props) => <OrderPanel type="xray" {...props} />,
   special: (props) => <OrderPanel type="special" {...props} />,
   pharmacy: (props) => <OrderPanel type="pharmacy" {...props} />,
+  financial: FinancePanel,
   setting: SettingPanel,
 }
 

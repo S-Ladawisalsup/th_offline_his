@@ -850,3 +850,166 @@ button { font: inherit; color: inherit; }
   border-top: 1px solid var(--line);
 }
 .st-foot > span { flex: 1; font-size: 0.88em; }
+
+/* =====================================================
+   Financial: ใบเสร็จชั่วคราว (A5 แนวตั้ง, แสดงเท่ากับซูม 200%)
+   ===================================================== */
+.finance-panel { display: flex; flex-direction: column; }
+.finance-panel .doc-viewer { flex: 1; }
+
+.fin-toolbar { gap: 0.8em; }
+.fin-patient { width: 40%; }
+.fin-total { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.fin-total b { color: var(--primary); font-size: 1.25em; font-weight: 500; margin: 0 0.15em; }
+.fin-opt-hn { font-weight: 500; color: var(--primary); min-width: 4.6em; }
+.fin-opt-rights { margin-left: auto; padding-left: 1em; font-size: 0.85em; color: var(--muted); }
+.MuiAutocomplete-listbox li { gap: 0.6em; }
+
+/* 1em เท่ากับ .pdf-zoom ที่ 200% */
+.receipt-zoom {
+  font-size: calc(var(--w) * 0.009);
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* A5 = 148 x 210 มม. */
+.receipt-page {
+  width: 42.3em;
+  min-height: 60em;
+  padding: 2.4em 2.6em 1.6em;
+  background: #fff;
+  color: #1d2733;
+  box-shadow: 0 0.6em 2.4em rgb(0 0 0 / 0.5);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+  color-scheme: light;
+}
+
+.rc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding-bottom: 0.8em;
+  border-bottom: 0.18em solid #0f6e8c;
+}
+.rc-logo { width: 3.4em; height: 3.4em; font-size: 1.2em; flex: none; }
+.rc-hospital { display: flex; flex-direction: column; font-size: 0.92em; color: #66758a; }
+.rc-hospital strong { font-size: 1.35em; font-weight: 500; color: #1d2733; }
+.rc-hospital strong small { font-size: 0.7em; font-weight: 400; color: #66758a; }
+
+.rc-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 1em 0 0.8em;
+}
+.rc-title {
+  font-size: 1.75em;
+  font-weight: 600;
+  color: #0f6e8c;
+  line-height: 1.1;
+}
+.rc-title small { display: block; font-size: 0.45em; font-weight: 400; color: #66758a; letter-spacing: 0.08em; text-transform: uppercase; }
+.rc-docno { font-size: 0.95em; }
+.rc-docno div { display: flex; justify-content: flex-end; gap: 0.6em; }
+.rc-docno dt { color: #66758a; }
+.rc-docno dd { font-weight: 500; min-width: 9.5em; text-align: right; }
+
+.rc-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25em 1.4em;
+  padding: 0.7em 1em;
+  background: #f2f6f9;
+  border-radius: 0.5em;
+  font-size: 1.02em;
+}
+.rc-field { display: flex; gap: 0.6em; min-width: 0; }
+.rc-field dt { color: #66758a; min-width: 5.6em; flex: none; }
+.rc-field dd { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-blank { color: #b4bfcc; }
+
+.rc-table {
+  width: 100%;
+  margin-top: 1em;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 1em;
+}
+.rc-table th {
+  background: #0f6e8c;
+  color: #fff;
+  font-weight: 400;
+  padding: 0.4em 0.5em;
+  text-align: left;
+}
+.rc-table td {
+  padding: 0.15em 0.5em;
+  border-bottom: 1px solid #dbe2ea;
+  height: 2.1em;
+}
+.rc-table .num { text-align: right; }
+.rc-table .center { text-align: center; color: #66758a; }
+.rc-table tr:nth-child(even) td { background: #f7f9fb; }
+
+.rc-input {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  padding: 0.1em 0.15em;
+  outline: none;
+}
+.rc-input::placeholder { color: #b4bfcc; }
+.rc-input:hover { border-bottom-color: #b4bfcc; }
+.rc-input:focus { border-bottom-color: #0f6e8c; background: #eaf6fa; }
+.rc-input.num { text-align: right; }
+.rc-input.invalid { color: #c9372c; border-bottom-color: #c9372c; background: #fdecea; }
+
+.rc-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2em;
+  margin-top: 0.8em;
+}
+.rc-words { flex: 1; display: flex; flex-direction: column; font-size: 0.95em; padding-top: 0.3em; }
+.rc-words span { color: #66758a; }
+.rc-words b { font-weight: 500; }
+.rc-sum { width: 16.5em; font-size: 1.02em; }
+.rc-sum div { display: flex; justify-content: space-between; padding: 0.1em 0.5em; }
+.rc-sum dt { color: #66758a; }
+.rc-sum .grand {
+  margin-top: 0.3em;
+  padding: 0.35em 0.5em;
+  background: #0f6e8c;
+  color: #fff;
+  border-radius: 0.35em;
+  font-size: 1.12em;
+  font-weight: 500;
+}
+.rc-sum .grand dt { color: #fff; }
+
+.rc-foot { margin-top: auto; padding-top: 1em; }
+.rc-note { display: flex; gap: 0.6em; font-size: 0.9em; }
+.rc-note span { color: #66758a; flex: none; padding-top: 0.15em; }
+.rc-note textarea {
+  flex: 1;
+  font: inherit;
+  color: #1d2733;
+  resize: none;
+  border: 1px dashed #dbe2ea;
+  border-radius: 0.3em;
+  padding: 0.15em 0.4em;
+  background: none;
+  outline: none;
+}
+.rc-note textarea:focus { border-color: #0f6e8c; background: #eaf6fa; }
+
+.rc-signs { display: flex; justify-content: space-between; gap: 2em; margin-top: 1em; }
+.rc-sign { flex: 1; display: flex; flex-direction: column; align-items: center; font-size: 0.92em; }
+.rc-sign .pdf-sign-line { height: 2em; }
+.rc-sign small { color: #66758a; }
+.rc-bottom { margin-top: 1em; padding-top: 0.5em; font-size: 0.8em; }
