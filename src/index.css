@@ -1,4 +1,6 @@
 :root {
+  /* ความกว้างหน้าจอ 4:3 — ใช้เป็นฐานสเกลทุกอย่าง */
+  --w: min(96vw, calc(96vh * 4 / 3));
   --bg: #e7ecf2;
   --screen: #111821;
   --tile: rgb(24 33 44 / 0.72);
@@ -14,6 +16,9 @@
 * { box-sizing: border-box; margin: 0; }
 
 html, body, #root { height: 100%; }
+
+/* ให้ rem (ที่ MUI ใช้) ย่อขยายตามขนาดหน้าจอ 4:3 — กว้าง 1152px ≈ 16px */
+html { font-size: calc(var(--w) * 0.0139); }
 
 body {
   background: var(--bg);
@@ -33,7 +38,6 @@ button { font: inherit; color: inherit; }
 
 /* หน้าจอหลักอัตราส่วน 4:3 ที่ขยายให้พอดีกับ viewport */
 .screen {
-  --w: min(96vw, calc(96vh * 4 / 3));
   width: var(--w);
   aspect-ratio: 4 / 3;
   background: var(--screen);
@@ -197,3 +201,195 @@ button { font: inherit; color: inherit; }
 .menu-pharmacy  { --accent: #f0b64e; --accent-soft: rgb(240 182 78 / 0.15); }
 .menu-financial { --accent: #c58ce6; --accent-soft: rgb(197 140 230 / 0.15); }
 .menu-setting   { --accent: #a7b0bd; --accent-soft: rgb(167 176 189 / 0.15); }
+
+/* =====================================================
+   Panel เมนูย่อย (แทนที่กริดเมนู)
+   ===================================================== */
+.panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.pp-section,
+.placeholder-panel {
+  background: var(--tile);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+}
+
+.back-btn { flex: none; white-space: nowrap; }
+
+/* ---------- Patient: แบ่งแนวนอน 10 : 70 : 20 ---------- */
+.patient-panel {
+  display: grid;
+  grid-template-rows: 10fr 70fr 20fr;
+  gap: calc(var(--w) * 0.012);
+}
+
+.pp-section {
+  min-height: 0;
+  padding: 0 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.search-btn { flex: none; min-width: 7em !important; }
+
+.pp-display {
+  padding: 1.1em 1.3em;
+  align-items: stretch;
+  overflow: auto;
+}
+
+.pp-actions { gap: 1em; }
+.pp-select { flex: 1; }
+.print-btn { flex: none; min-width: 9em !important; height: 2.6em; }
+
+.pp-muted { color: var(--muted); }
+.pp-hn {
+  color: var(--primary);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pp-empty {
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+.pp-empty p { font-size: 1.3em; color: var(--ink); margin-bottom: 0.3em; }
+
+.pp-results { width: 100%; display: flex; flex-direction: column; gap: 0.5em; }
+.pp-results-title { color: var(--muted); }
+.pp-result {
+  display: grid;
+  grid-template-columns: 9em 1fr auto;
+  align-items: center;
+  text-align: left;
+  padding: 0.8em 1em;
+  border: 1px solid var(--line);
+  border-radius: 0.7em;
+  background: rgb(255 255 255 / 0.03);
+  cursor: pointer;
+}
+.pp-result:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* ---------- รายละเอียดผู้ป่วย ---------- */
+.pd { width: 100%; display: flex; flex-direction: column; gap: 1em; }
+
+.pd-head {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid var(--line);
+}
+.pd-avatar {
+  width: 3.2em;
+  height: 3.2em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.2em;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.pd-name { display: flex; flex-direction: column; line-height: 1.3; }
+.pd-name strong { font-size: 1.5em; font-weight: 500; }
+
+.pd-blood {
+  margin-left: auto;
+  text-align: center;
+  padding: 0.4em 1.1em;
+  border-radius: 0.7em;
+  border: 1px solid rgb(242 118 106 / 0.4);
+  background: rgb(242 118 106 / 0.1);
+  line-height: 1.25;
+}
+.pd-blood span { display: block; font-size: 0.8em; color: var(--muted); }
+.pd-blood strong { font-size: 1.35em; font-weight: 500; color: #f2766a; }
+
+.pd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em 1.5em;
+}
+.pd-field.wide { grid-column: 1 / -1; }
+.pd-field dt,
+.pd-alert dt { font-size: 0.82em; color: var(--muted); }
+.pd-field dd { font-weight: 400; }
+
+.pd-alerts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em;
+}
+.pd-alert {
+  padding: 0.7em 0.9em;
+  border-radius: 0.7em;
+  border: 1px solid var(--line);
+  background: rgb(255 255 255 / 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.pd-alert.danger { border-color: rgb(242 118 106 / 0.5); background: rgb(242 118 106 / 0.08); }
+.pd-alert.danger dt { color: #f2766a; font-weight: 500; }
+.pd-alert.warn { border-color: rgb(240 182 78 / 0.45); background: rgb(240 182 78 / 0.07); }
+.pd-alert.warn dt { color: #f0b64e; font-weight: 500; }
+.chip-list { display: flex; flex-wrap: wrap; gap: 0.4em; }
+
+/* ---------- เมนูที่ยังไม่ได้ทำ ---------- */
+.placeholder-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.placeholder-panel h2 { font-size: 2em; font-weight: 500; }
+.placeholder-panel p { color: var(--muted); font-size: 1.15em; }
+.text-btn {
+  margin-top: 0.8em;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 0.6em;
+  padding: 0.5em 1.2em;
+  cursor: pointer;
+}
+.text-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* =====================================================
+   ใบนำทาง (พิมพ์เท่านั้น)
+   ===================================================== */
+.print-slip { display: none; }
+
+@media print {
+  @page { size: 80mm auto; margin: 4mm; }
+  html { font-size: 12px; }
+  body { background: #fff; }
+  #root { display: none; }
+  .print-slip {
+    display: block;
+    color: #000;
+    font-family: 'Kanit', sans-serif;
+    font-weight: 300;
+  }
+  .print-slip h1 { font-size: 1.4rem; font-weight: 500; text-align: center; }
+  .slip-queue {
+    margin: 0.6rem 0;
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px dashed #000;
+  }
+  .slip-queue span { display: block; }
+  .slip-queue strong { font-size: 2.6rem; font-weight: 600; }
+  .print-slip table { width: 100%; border-collapse: collapse; }
+  .print-slip th { text-align: left; font-weight: 500; padding: 0.15rem 0.5rem 0.15rem 0; white-space: nowrap; vertical-align: top; }
+  .print-slip td { padding: 0.15rem 0; }
+  .slip-time { margin-top: 0.6rem; font-size: 0.85rem; text-align: center; }
+}

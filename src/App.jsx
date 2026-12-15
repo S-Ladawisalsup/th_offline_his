@@ -1,5 +1,10 @@
+import { useState } from 'react'
+import { ThemeProvider } from '@mui/material/styles'
+import theme from './theme.js'
 import UserInfoBar from './components/UserInfoBar.jsx'
-import MenuGrid from './components/MenuGrid.jsx'
+import MenuGrid, { menus } from './components/MenuGrid.jsx'
+import PatientPanel from './modules/patient/PatientPanel.jsx'
+import PlaceholderPanel from './modules/PlaceholderPanel.jsx'
 
 // ข้อมูลผู้ใช้ตัวอย่าง (mock) — ภายหลังจะดึงจากระบบ login
 const currentUser = {
@@ -10,13 +15,33 @@ const currentUser = {
   loginAt: new Date(),
 }
 
+// เมนูที่มีหน้าจอแล้ว
+const modules = {
+  patient: PatientPanel,
+}
+
 export default function App() {
+  const [activeId, setActiveId] = useState(null)
+  const goHome = () => setActiveId(null)
+
+  let content = <MenuGrid onSelect={setActiveId} />
+  if (activeId) {
+    const Module = modules[activeId]
+    content = Module ? (
+      <Module onBack={goHome} />
+    ) : (
+      <PlaceholderPanel menu={menus.find((m) => m.id === activeId)} onBack={goHome} />
+    )
+  }
+
   return (
-    <div className="stage">
-      <main className="screen">
-        <UserInfoBar user={currentUser} />
-        <MenuGrid />
-      </main>
-    </div>
+    <ThemeProvider theme={theme}>
+      <div className="stage">
+        <main className="screen">
+          <UserInfoBar user={currentUser} />
+          {content}
+        </main>
+      </div>
+    </ThemeProvider>
   )
 }
