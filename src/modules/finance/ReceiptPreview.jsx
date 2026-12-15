@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { fullName } from '../../data/patients.js'
 import { hospital, bahtText, calcRow } from '../../data/finance.js'
 import { formatBaht } from '../../data/orders.js'
@@ -18,6 +19,23 @@ function ageText(birthIso, at) {
 
 // รับเฉพาะตัวเลขและจุดทศนิยม 1 จุด
 const cleanNumber = (v) => v.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1')
+
+// ช่องราคา: ระหว่างแก้ไขแสดงตัวเลขดิบ, เมื่อออกจากช่องแสดงทศนิยม 2 ตำแหน่ง (เช่น 1,560.00)
+function PriceInput({ value, onChange }) {
+  const [editing, setEditing] = useState(false)
+  const shown = editing || value === '' ? value : formatBaht(parseFloat(value) || 0)
+  return (
+    <input
+      className="rc-input num"
+      inputMode="decimal"
+      value={shown}
+      placeholder="0.00"
+      onFocus={() => setEditing(true)}
+      onBlur={() => setEditing(false)}
+      onChange={(e) => onChange(cleanNumber(e.target.value))}
+    />
+  )
+}
 
 function Field({ label, value }) {
   return (
@@ -112,13 +130,7 @@ export default function ReceiptPreview({
                   />
                 </td>
                 <td>
-                  <input
-                    className="rc-input num"
-                    inputMode="decimal"
-                    value={r.price}
-                    placeholder="0.00"
-                    onChange={(e) => onRowChange(r.key, 'price', cleanNumber(e.target.value))}
-                  />
+                  <PriceInput value={r.price} onChange={(v) => onRowChange(r.key, 'price', v)} />
                 </td>
                 <td>
                   <input

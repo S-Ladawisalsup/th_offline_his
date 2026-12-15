@@ -865,9 +865,13 @@ button { font: inherit; color: inherit; }
 .fin-opt-rights { margin-left: auto; padding-left: 1em; font-size: 0.85em; color: var(--muted); }
 .MuiAutocomplete-listbox li { gap: 0.6em; }
 
-/* 1em เท่ากับ .pdf-zoom ที่ 200% */
+/* ความกว้างกระดาษ (42.3em) = ความกว้างพื้นที่แสดงผลพอดี (~470%), ความยาวเลื่อนลงดู */
+.finance-panel .doc-canvas {
+  container-type: inline-size;
+  scrollbar-gutter: stable;
+}
 .receipt-zoom {
-  font-size: calc(var(--w) * 0.009);
+  font-size: calc(100cqw / 42.3);
   width: max-content;
   margin: 0 auto;
 }
@@ -943,6 +947,7 @@ button { font: inherit; color: inherit; }
   font-weight: 400;
   padding: 0.4em 0.5em;
   text-align: left;
+  white-space: nowrap;
 }
 .rc-table td {
   padding: 0.15em 0.5em;
