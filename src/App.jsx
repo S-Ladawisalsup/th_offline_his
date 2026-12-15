@@ -5,6 +5,7 @@ import UserInfoBar from './components/UserInfoBar.jsx'
 import MenuGrid, { menus } from './components/MenuGrid.jsx'
 import PatientPanel from './modules/patient/PatientPanel.jsx'
 import DocumentPanel from './modules/document/DocumentPanel.jsx'
+import LabPanel from './modules/lab/LabPanel.jsx'
 import PlaceholderPanel from './modules/PlaceholderPanel.jsx'
 
 // ข้อมูลผู้ใช้ตัวอย่าง (mock) — ภายหลังจะดึงจากระบบ login
@@ -20,6 +21,7 @@ const currentUser = {
 const modules = {
   patient: PatientPanel,
   document: DocumentPanel,
+  lab: LabPanel,
 }
 
 export default function App() {

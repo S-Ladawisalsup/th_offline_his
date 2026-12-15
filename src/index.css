@@ -610,3 +610,84 @@ button { font: inherit; color: inherit; }
   font-size: 0.95em;
   color: #8b9bb0;
 }
+
+/* =====================================================
+   Lab: 10 : 70 : 20 (ใช้โครงเดียวกับ Patient)
+   ===================================================== */
+.lab-option {
+  display: grid;
+  grid-template-columns: 5.5em 1fr auto;
+  gap: 0.8em;
+  width: 100%;
+}
+
+.lab-table-wrap {
+  padding: 0;
+  align-items: stretch;
+  overflow: auto;
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  align-self: flex-start;
+}
+
+.lab-table th,
+.lab-table td {
+  padding: 0.55em 1em;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lab-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #1c2733;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+.lab-table tbody tr:hover td { background: rgb(255 255 255 / 0.03); }
+.lab-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.lab-table .center { text-align: center; padding-block: 0.2em; }
+
+.lab-empty td {
+  text-align: center;
+  color: var(--muted);
+  padding: 3em 1em;
+  border-bottom: 0;
+}
+
+/* แถวรวมราคา: ติดด้านล่างของตารางเสมอ */
+.lab-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  background: #16303d;
+  border-top: 1px solid #1f4a5e;
+  border-bottom: 0;
+  font-weight: 500;
+  font-size: 1.05em;
+}
+.lab-table tfoot .num { color: var(--primary); }
+
+.lab-del { color: var(--muted) !important; }
+.lab-del:hover { color: #f2766a !important; background: rgb(242 118 106 / 0.12) !important; }
+
+.lab-summary {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  padding: 0 0.5em;
+}
+.lab-summary span { font-size: 0.85em; }
+.lab-summary strong { font-size: 1.4em; font-weight: 500; color: var(--primary); }
