@@ -114,6 +114,56 @@ const specialDepartments = [
   { id: 'ent-eye', name: 'ห้องตรวจหู คอ จมูก / ตา' },
 ]
 
+// ---------- Pharmacy ----------
+// price = ราคาต่อหน่วย, defaultQty/defaultUsage = ค่าเริ่มต้นเมื่อ Add
+const pharmacyCatalog = [
+  { code: 'PARA500', name: 'Paracetamol 500 mg', unit: 'เม็ด', price: 1, defaultQty: 20, defaultUsage: 'รับประทานครั้งละ 1-2 เม็ด ทุก 4-6 ชั่วโมง เวลาปวดหรือมีไข้' },
+  { code: 'IBU400', name: 'Ibuprofen 400 mg', unit: 'เม็ด', price: 2, defaultQty: 15, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหารทันที' },
+  { code: 'AMOX500', name: 'Amoxicillin 500 mg', unit: 'แคปซูล', price: 3, defaultQty: 21, defaultUsage: 'รับประทานครั้งละ 1 แคปซูล วันละ 3 ครั้ง หลังอาหาร จนหมด' },
+  { code: 'AUGM1G', name: 'Amoxicillin/Clavulanate 1 g', unit: 'เม็ด', price: 25, defaultQty: 14, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 2 ครั้ง หลังอาหารเช้า-เย็น จนหมด' },
+  { code: 'AZI250', name: 'Azithromycin 250 mg', unit: 'เม็ด', price: 15, defaultQty: 6, defaultUsage: 'วันแรก 2 เม็ด วันต่อมาวันละ 1 เม็ด ก่อนอาหาร 1 ชั่วโมง' },
+  { code: 'CPM4', name: 'Chlorpheniramine 4 mg', unit: 'เม็ด', price: 0.5, defaultQty: 15, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหาร (อาจทำให้ง่วง)' },
+  { code: 'CETI10', name: 'Cetirizine 10 mg', unit: 'เม็ด', price: 2, defaultQty: 10, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง ก่อนนอน' },
+  { code: 'OME20', name: 'Omeprazole 20 mg', unit: 'แคปซูล', price: 3, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 แคปซูล วันละ 1 ครั้ง ก่อนอาหารเช้า 30 นาที' },
+  { code: 'ANTACID', name: 'Aluminium/Magnesium Hydroxide Suspension 240 mL', unit: 'ขวด', price: 35, defaultQty: 1, defaultUsage: 'รับประทานครั้งละ 1-2 ช้อนโต๊ะ หลังอาหารและก่อนนอน' },
+  { code: 'DOMP10', name: 'Domperidone 10 mg', unit: 'เม็ด', price: 1.5, defaultQty: 15, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง ก่อนอาหาร 15-30 นาที' },
+  { code: 'ORS', name: 'Oral Rehydration Salt (ORS)', unit: 'ซอง', price: 3, defaultQty: 10, defaultUsage: 'ละลายน้ำต้มสุก 250 mL จิบบ่อยๆ แทนน้ำ' },
+  { code: 'AMLO5', name: 'Amlodipine 5 mg', unit: 'เม็ด', price: 1, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า' },
+  { code: 'ENAL5', name: 'Enalapril 5 mg', unit: 'เม็ด', price: 1, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า' },
+  { code: 'LOSA50', name: 'Losartan 50 mg', unit: 'เม็ด', price: 3, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า' },
+  { code: 'MET500', name: 'Metformin 500 mg', unit: 'เม็ด', price: 1, defaultQty: 60, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 2 ครั้ง หลังอาหารเช้า-เย็น' },
+  { code: 'GLIP5', name: 'Glipizide 5 mg', unit: 'เม็ด', price: 1, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง ก่อนอาหารเช้า 30 นาที' },
+  { code: 'SIMVA20', name: 'Simvastatin 20 mg', unit: 'เม็ด', price: 1.5, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง ก่อนนอน' },
+  { code: 'ATOR40', name: 'Atorvastatin 40 mg', unit: 'เม็ด', price: 6, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง ก่อนนอน' },
+  { code: 'ASA81', name: 'Aspirin 81 mg', unit: 'เม็ด', price: 0.5, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้าทันที' },
+  { code: 'SALBU-MDI', name: 'Salbutamol Inhaler 100 mcg/dose', unit: 'หลอด', price: 120, defaultQty: 1, defaultUsage: 'สูดครั้งละ 2 พัฟ เวลามีอาการหอบเหนื่อย ห่างกันอย่างน้อย 4 ชั่วโมง' },
+  { code: 'BUDE-MDI', name: 'Budesonide Inhaler 200 mcg/dose', unit: 'หลอด', price: 350, defaultQty: 1, defaultUsage: 'สูดครั้งละ 1 พัฟ วันละ 2 ครั้ง เช้า-เย็น บ้วนปากหลังใช้' },
+  { code: 'DEXTRO', name: 'Dextromethorphan 15 mg', unit: 'เม็ด', price: 1, defaultQty: 15, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหาร เวลาไอ' },
+  { code: 'TA-CRM', name: 'Triamcinolone 0.1% Cream 5 g', unit: 'หลอด', price: 20, defaultQty: 1, defaultUsage: 'ทาบางๆ บริเวณที่เป็น วันละ 2 ครั้ง เช้า-เย็น' },
+  { code: 'VITB-CO', name: 'Vitamin B Complex', unit: 'เม็ด', price: 0.5, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า' },
+  { code: 'FESO4', name: 'Ferrous Sulfate 200 mg', unit: 'เม็ด', price: 0.5, defaultQty: 30, defaultUsage: 'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า' },
+]
+
+// วิธีใช้ที่พบบ่อย (ตัวเลือกในช่องวิธีใช้ แต่พิมพ์เองได้)
+export const usagePresets = [
+  'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง หลังอาหารเช้า',
+  'รับประทานครั้งละ 1 เม็ด วันละ 1 ครั้ง ก่อนนอน',
+  'รับประทานครั้งละ 1 เม็ด วันละ 2 ครั้ง หลังอาหารเช้า-เย็น',
+  'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง หลังอาหาร',
+  'รับประทานครั้งละ 1 เม็ด วันละ 3 ครั้ง ก่อนอาหาร 30 นาที',
+  'รับประทานครั้งละ 1-2 เม็ด ทุก 4-6 ชั่วโมง เวลาปวดหรือมีไข้',
+  'รับประทานครั้งละ 2 เม็ด วันละ 2 ครั้ง หลังอาหารเช้า-เย็น',
+  'สูดครั้งละ 2 พัฟ เวลามีอาการ',
+  'ทาบางๆ บริเวณที่เป็น วันละ 2 ครั้ง เช้า-เย็น',
+]
+
+const pharmacyDepartments = [
+  { id: 'opd-pharm', name: 'ห้องจ่ายยาผู้ป่วยนอก (OPD)' },
+  { id: 'ipd-pharm', name: 'ห้องจ่ายยาผู้ป่วยใน (IPD)' },
+  { id: 'er-pharm', name: 'ห้องจ่ายยาฉุกเฉิน (ER)' },
+  { id: 'store', name: 'คลังเวชภัณฑ์' },
+]
+
 // ---------- config ของแต่ละเมนู ----------
 export const orderConfigs = {
   lab: {
@@ -145,5 +195,16 @@ export const orderConfigs = {
     emptyText: 'ยังไม่มีรายการ — ค้นหาการตรวจพิเศษด้านบนแล้วกด Add',
     noOptionsText: 'ไม่พบรายการตรวจพิเศษ',
     printText: 'ส่งพิมพ์ใบสั่งตรวจพิเศษแล้ว (mockup)',
+  },
+  pharmacy: {
+    catalog: pharmacyCatalog,
+    departments: pharmacyDepartments,
+    minChars: 1,
+    withDosage: true, // มีช่องจำนวน (Qty) และวิธีใช้ในแต่ละแถว
+    searchLabel: 'ค้นหายา (Code หรือ ชื่อยา)',
+    nameHeader: 'ชื่อยา / วิธีใช้',
+    emptyText: 'ยังไม่มีรายการ — ค้นหายาด้านบนแล้วกด Add',
+    noOptionsText: 'ไม่พบรายการยา',
+    printText: 'ส่งพิมพ์ใบสั่งยาแล้ว (mockup)',
   },
 }

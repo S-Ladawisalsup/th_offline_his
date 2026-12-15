@@ -21,10 +21,11 @@ const currentUser = {
 const modules = {
   patient: PatientPanel,
   document: DocumentPanel,
-  // Lab / X-Ray / Special Examination ใช้หน้าสั่งตรวจเดียวกัน ต่างกันที่รายการค้นหา
+  // Lab / X-Ray / Special Examination / Pharmacy ใช้หน้าสั่งเดียวกัน ต่างกันที่รายการค้นหา (Pharmacy มี Qty + วิธีใช้)
   lab: (props) => <OrderPanel type="lab" {...props} />,
   xray: (props) => <OrderPanel type="xray" {...props} />,
   special: (props) => <OrderPanel type="special" {...props} />,
+  pharmacy: (props) => <OrderPanel type="pharmacy" {...props} />,
 }
 
 export default function App() {

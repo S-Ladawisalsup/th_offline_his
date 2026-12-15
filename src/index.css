@@ -677,6 +677,8 @@ button { font: inherit; color: inherit; }
 .lab-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .lab-table .center { text-align: center; padding-block: 0.2em; }
 
+.lab-table tbody tr.lab-empty:hover td { background: none; }
+
 .lab-empty td {
   text-align: center;
   color: var(--muted);
@@ -711,3 +713,21 @@ button { font: inherit; color: inherit; }
 }
 .lab-summary span { font-size: 0.85em; }
 .lab-summary strong { font-size: 1.4em; font-weight: 500; color: var(--primary); }
+
+/* ---------- Pharmacy: แถว 2 บรรทัด (ชื่อยา + วิธีใช้) ---------- */
+.lab-table.dosage th,
+.lab-table.dosage td { padding: 0.45em 0.6em; }
+/* ช่องปุ่ม/ช่องกรอก ไม่ต้องตัดข้อความด้วย … */
+.lab-table td.center { text-overflow: clip; padding-inline: 0.2em; }
+.lab-table .drug-cell { white-space: normal; }
+.drug-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-bottom: 0.3em;
+}
+.usage-input .MuiInputBase-root { font-size: 0.85em; padding-block: 0 !important; }
+.usage-input .MuiInputBase-input { padding-block: 0.35em !important; }
+.qty-input { width: 100%; }
+.qty-input .MuiInputBase-input { text-align: center; padding: 0.4em 0.3em; }
+.total-warn { color: #f0b64e; font-size: 0.85em; font-weight: 400; }

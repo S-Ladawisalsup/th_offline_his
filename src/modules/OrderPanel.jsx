@@ -7,21 +7,24 @@ import IconButton from '@mui/material/IconButton'
 import Tooltip from '@mui/material/Tooltip'
 import Snackbar from '@mui/material/Snackbar'
 import Alert from '@mui/material/Alert'
-import { orderConfigs, searchCatalog, formatBaht } from '../data/orders.js'
+import { orderConfigs, searchCatalog, formatBaht, usagePresets } from '../data/orders.js'
 
-// ความกว้างคอลัมน์ ใช้ร่วมกันระหว่างตารางรายการและแถวรวม
-function Cols() {
+// ความกว้างคอลัมน์ (null = ยืดเต็มที่เหลือ) ใช้ร่วมกันระหว่างตารางรายการและแถวรวม
+const COLS_BASIC = ['6%', '13%', null, '16%', '15%', '8%']
+//                 #     Code   ชื่อ/วิธีใช้ Unit  ราคา/หน่วย Qty    รวม    ลบ
+const COLS_DOSAGE = ['4%', '13%', null, '9%', '10%', '9%', '11%', '5%']
+
+function Cols({ widths }) {
   return (
     <colgroup>
-      <col style={{ width: '6%' }} />
-      <col style={{ width: '13%' }} />
-      <col />
-      <col style={{ width: '16%' }} />
-      <col style={{ width: '15%' }} />
-      <col style={{ width: '8%' }} />
+      {widths.map((w, i) => (
+        <col key={i} style={w ? { width: w } : undefined} />
+      ))}
     </colgroup>
   )
 }
+
+const qtyNum = (item) => parseInt(item.qty, 10) || 0
 
 function TrashIcon() {
   return (
@@ -40,10 +43,12 @@ function TrashIcon() {
   )
 }
 
-// หน้าสั่งตรวจแบบ 10 : 70 : 20 ใช้ร่วมกันระหว่าง Lab / X-Ray / Special Examination
-// type = key ใน orderConfigs
+// หน้าสั่งตรวจ/สั่งยาแบบ 10 : 70 : 20 ใช้ร่วมกันระหว่าง Lab / X-Ray / Special Examination / Pharmacy
+// type = key ใน orderConfigs; config.withDosage = มีช่อง Qty และวิธีใช้ (Pharmacy)
 export default function OrderPanel({ type, onBack }) {
   const config = orderConfigs[type]
+  const dosage = Boolean(config.withDosage)
+  const cols = dosage ? COLS_DOSAGE : COLS_BASIC
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState(null) // รายการที่เลือกในช่องค้นหา (ยังไม่ได้ Add)
   const [acOpen, setAcOpen] = useState(false)
@@ -62,7 +67,9 @@ export default function OrderPanel({ type, onBack }) {
     () => (enoughChars ? searchCatalog(config.catalog, query) : []),
     [config, query, enoughChars],
   )
-  const total = items.reduce((sum, i) => sum + i.price, 0)
+  // Lab / X-Ray / Special: qty = 1 เสมอ
+  const total = items.reduce((sum, i) => sum + i.price * qtyNum(i), 0)
+  const invalidRows = dosage ? items.filter((i) => qtyNum(i) < 1 || !i.usage.trim()).length : 0
 
   function handleAdd(e) {
     e?.preventDefault()
@@ -71,16 +78,23 @@ export default function OrderPanel({ type, onBack }) {
       notify('warning', `${selected.code} อยู่ในรายการแล้ว`)
       return
     }
-    setItems((prev) => [...prev, selected])
+    const item = dosage
+      ? { ...selected, qty: String(selected.defaultQty ?? 1), usage: selected.defaultUsage ?? '' }
+      : { ...selected, qty: '1' }
+    setItems((prev) => [...prev, item])
     setSelected(null)
     setQuery('')
+  }
+
+  function updateItem(code, patch) {
+    setItems((prev) => prev.map((i) => (i.code === code ? { ...i, ...patch } : i)))
   }
 
   function removeItem(code) {
     setItems((prev) => prev.filter((i) => i.code !== code))
   }
 
-  const canPrint = items.length > 0 && Boolean(deptId)
+  const canPrint = items.length > 0 && Boolean(deptId) && invalidRows === 0
 
   return (
     <section className="panel patient-panel lab-panel">
@@ -111,7 +125,9 @@ export default function OrderPanel({ type, onBack }) {
                 <span className="pp-hn">{l.code}</span>
                 <span>{l.name}</span>
                 <span className="pp-muted">
-                  {addedCodes.has(l.code) ? 'เพิ่มแล้ว' : `${formatBaht(l.price)} ฿`}
+                  {addedCodes.has(l.code)
+                    ? 'เพิ่มแล้ว'
+                    : `${formatBaht(l.price)} ฿${dosage ? ` / ${l.unit}` : ''}`}
                 </span>
               </span>
             </li>
@@ -126,31 +142,73 @@ export default function OrderPanel({ type, onBack }) {
       {/* ---------- ส่วนที่ 2 (70): ตารางรายการ ---------- */}
       <div className="pp-section lab-table-wrap">
         <div className="lab-table-scroll">
-          <table className="lab-table">
-            <Cols />
+          <table className={`lab-table ${dosage ? 'dosage' : ''}`}>
+            <Cols widths={cols} />
             <thead>
               <tr>
                 <th className="num">#</th>
                 <th>Code</th>
                 <th>{config.nameHeader}</th>
                 <th>Unit</th>
-                <th className="num">ราคา (บาท)</th>
+                <th className="num">{dosage ? 'ราคา/หน่วย' : 'ราคา (บาท)'}</th>
+                {dosage && <th className="center">Qty</th>}
+                {dosage && <th className="num">รวม (บาท)</th>}
                 <th aria-label="ลบ" />
               </tr>
             </thead>
             <tbody>
               {items.length === 0 ? (
                 <tr className="lab-empty">
-                  <td colSpan={6}>{config.emptyText}</td>
+                  <td colSpan={cols.length}>{config.emptyText}</td>
                 </tr>
               ) : (
                 items.map((l, i) => (
                   <tr key={l.code}>
                     <td className="num pp-muted">{i + 1}</td>
                     <td className="pp-hn">{l.code}</td>
-                    <td>{l.name}</td>
+                    {dosage ? (
+                      <td className="drug-cell">
+                        <div className="drug-name" title={l.name}>
+                          {l.name}
+                        </div>
+                        <Autocomplete
+                          freeSolo
+                          size="small"
+                          options={usagePresets}
+                          inputValue={l.usage}
+                          onInputChange={(_, value) => updateItem(l.code, { usage: value })}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              placeholder="วิธีใช้"
+                              error={!l.usage.trim()}
+                              className="usage-input"
+                            />
+                          )}
+                        />
+                      </td>
+                    ) : (
+                      <td>{l.name}</td>
+                    )}
                     <td className="pp-muted">{l.unit}</td>
                     <td className="num">{formatBaht(l.price)}</td>
+                    {dosage && (
+                      <td className="center">
+                        <TextField
+                          size="small"
+                          value={l.qty}
+                          error={qtyNum(l) < 1}
+                          onChange={(e) =>
+                            updateItem(l.code, { qty: e.target.value.replace(/\D/g, '').slice(0, 4) })
+                          }
+                          slotProps={{
+                            htmlInput: { inputMode: 'numeric', 'aria-label': `จำนวน ${l.code}` },
+                          }}
+                          className="qty-input"
+                        />
+                      </td>
+                    )}
+                    {dosage && <td className="num">{formatBaht(l.price * qtyNum(l))}</td>}
                     <td className="center">
                       <Tooltip title="ลบรายการ">
                         <IconButton
@@ -172,11 +230,14 @@ export default function OrderPanel({ type, onBack }) {
         {/* แถวรวม: อยู่นอกส่วนที่ scroll จึงชิดขอบล่างเสมอ (ใช้ colgroup เดียวกันให้คอลัมน์ตรงกัน) */}
         <div className="lab-total">
           <table className="lab-table">
-            <Cols />
+            <Cols widths={cols} />
             <tfoot>
               <tr>
-                <td colSpan={4}>
+                <td colSpan={cols.length - 2}>
                   รวมทั้งหมด <span className="pp-muted">({items.length} รายการ)</span>
+                  {invalidRows > 0 && (
+                    <span className="total-warn"> · กรุณาระบุจำนวนและวิธีใช้ให้ครบ</span>
+                  )}
                 </td>
                 <td className="num">{formatBaht(total)}</td>
                 <td />
