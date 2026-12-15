@@ -1,0 +1,148 @@
+:root {
+  --bg: #e7ecf2;
+  --screen: #ffffff;
+  --ink: #1d2733;
+  --muted: #66758a;
+  --line: #dbe2ea;
+  --primary: #0f6e8c;
+  --primary-soft: #e3f1f6;
+  font-family: 'Kanit', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--bg);
+  font-family: 'Kanit', system-ui, sans-serif;
+  font-weight: 300;
+}
+
+button { font: inherit; color: inherit; }
+
+/* พื้นที่ทั้งหน้าจอ: จัดหน้าจอ 4:3 ไว้กลาง */
+.stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2vmin;
+}
+
+/* หน้าจอหลักอัตราส่วน 4:3 ที่ขยายให้พอดีกับ viewport */
+.screen {
+  --w: min(96vw, calc(96vh * 4 / 3));
+  width: var(--w);
+  aspect-ratio: 4 / 3;
+  background: var(--screen);
+  border-radius: calc(var(--w) * 0.015);
+  box-shadow: 0 10px 40px rgb(20 40 70 / 0.14);
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--w) * 0.025);
+  gap: calc(var(--w) * 0.022);
+  font-size: calc(var(--w) * 0.016);
+  overflow: hidden;
+}
+
+/* ---------- แถบข้อมูลผู้ใช้ ---------- */
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding: 0.9em 1.3em;
+  border-radius: 0.8em;
+  background: var(--primary);
+  color: #fff;
+}
+
+.user-avatar {
+  flex: none;
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 1.15em;
+  font-weight: 500;
+}
+
+.user-name { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.user-name strong { font-size: 1.3em; font-weight: 500; }
+.user-label { font-size: 0.8em; opacity: 0.8; }
+
+.user-fields {
+  margin-left: auto;
+  display: flex;
+  gap: 1.6em;
+}
+
+.user-field { display: flex; flex-direction: column; line-height: 1.3; }
+.user-field dt { font-size: 0.78em; opacity: 0.75; }
+.user-field dd { font-weight: 400; white-space: nowrap; }
+
+/* ---------- กริดเมนู 3x3 ---------- */
+.menu-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: calc(var(--w) * 0.018);
+  min-height: 0;
+}
+
+.menu-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.menu-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, var(--primary));
+  box-shadow: 0 6px 18px rgb(20 40 70 / 0.1);
+}
+
+.menu-tile:focus-visible {
+  outline: 3px solid var(--accent, var(--primary));
+  outline-offset: 2px;
+}
+
+.menu-icon {
+  width: 3.4em;
+  height: 3.4em;
+  padding: 0.75em;
+  border-radius: 0.8em;
+  color: var(--accent, var(--primary));
+  background: var(--accent-soft, var(--primary-soft));
+  margin-bottom: 0.3em;
+}
+
+.menu-title { font-size: 1.25em; font-weight: 500; }
+.menu-subtitle { font-size: 0.9em; color: var(--muted); }
+
+.menu-empty {
+  border-style: dashed;
+  background: transparent;
+  cursor: default;
+}
+.menu-empty:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+/* สีประจำเมนู */
+.menu-patient   { --accent: #0f6e8c; --accent-soft: #e3f1f6; }
+.menu-document  { --accent: #5a5fc7; --accent-soft: #ecedfa; }
+.menu-lab       { --accent: #2f8a5b; --accent-soft: #e4f3eb; }
+.menu-xray      { --accent: #46607a; --accent-soft: #e8edf2; }
+.menu-special   { --accent: #c0392b; --accent-soft: #fbe9e7; }
+.menu-pharmacy  { --accent: #b9770e; --accent-soft: #fbf1e1; }
+.menu-financial { --accent: #8e44ad; --accent-soft: #f3e8f8; }
+.menu-setting   { --accent: #4b5563; --accent-soft: #eceef1; }
