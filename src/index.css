@@ -1,11 +1,14 @@
 :root {
-  --bg: #e7ecf2;
-  --screen: #ffffff;
-  --ink: #1d2733;
-  --muted: #66758a;
-  --line: #dbe2ea;
-  --primary: #0f6e8c;
-  --primary-soft: #e3f1f6;
+  --bg: #070b11;
+  --screen: #111821;
+  --tile: #18212c;
+  --tile-hover: #1e2935;
+  --ink: #e6edf5;
+  --muted: #8b9bb0;
+  --line: #263241;
+  --primary: #38b2d6;
+  --primary-soft: rgb(56 178 214 / 0.14);
+  color-scheme: dark;
   font-family: 'Kanit', system-ui, sans-serif;
   color: var(--ink);
 }
@@ -37,7 +40,8 @@ button { font: inherit; color: inherit; }
   aspect-ratio: 4 / 3;
   background: var(--screen);
   border-radius: calc(var(--w) * 0.015);
-  box-shadow: 0 10px 40px rgb(20 40 70 / 0.14);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.55);
   display: flex;
   flex-direction: column;
   padding: calc(var(--w) * 0.025);
@@ -53,8 +57,9 @@ button { font: inherit; color: inherit; }
   gap: 1.2em;
   padding: 0.9em 1.3em;
   border-radius: 0.8em;
-  background: var(--primary);
-  color: #fff;
+  background: linear-gradient(90deg, #0d3a4d, #132b3d);
+  border: 1px solid #1f4a5e;
+  color: var(--ink);
 }
 
 .user-avatar {
@@ -64,7 +69,8 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgb(255 255 255 / 0.2);
+  background: var(--primary-soft);
+  color: var(--primary);
   font-size: 1.15em;
   font-weight: 500;
 }
@@ -98,18 +104,19 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.35em;
+  gap: 0.25em;
   border: 1px solid var(--line);
   border-radius: 0.9em;
-  background: #fff;
+  background: var(--tile);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
 .menu-tile:hover {
   transform: translateY(-2px);
+  background: var(--tile-hover);
   border-color: var(--accent, var(--primary));
-  box-shadow: 0 6px 18px rgb(20 40 70 / 0.1);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4), 0 0 0 1px var(--accent, var(--primary));
 }
 
 .menu-tile:focus-visible {
@@ -118,17 +125,17 @@ button { font: inherit; color: inherit; }
 }
 
 .menu-icon {
-  width: 3.4em;
-  height: 3.4em;
-  padding: 0.75em;
-  border-radius: 0.8em;
+  width: calc(var(--w) * 0.085);
+  height: calc(var(--w) * 0.085);
+  padding: calc(var(--w) * 0.017);
+  border-radius: 22%;
   color: var(--accent, var(--primary));
   background: var(--accent-soft, var(--primary-soft));
   margin-bottom: 0.3em;
 }
 
-.menu-title { font-size: 1.25em; font-weight: 500; }
-.menu-subtitle { font-size: 0.9em; color: var(--muted); }
+.menu-title { font-size: 1.85em; font-weight: 500; line-height: 1.2; }
+.menu-subtitle { font-size: 1.2em; color: var(--muted); line-height: 1.2; }
 
 .menu-empty {
   border-style: dashed;
@@ -137,12 +144,12 @@ button { font: inherit; color: inherit; }
 }
 .menu-empty:hover { transform: none; box-shadow: none; border-color: var(--line); }
 
-/* สีประจำเมนู */
-.menu-patient   { --accent: #0f6e8c; --accent-soft: #e3f1f6; }
-.menu-document  { --accent: #5a5fc7; --accent-soft: #ecedfa; }
-.menu-lab       { --accent: #2f8a5b; --accent-soft: #e4f3eb; }
-.menu-xray      { --accent: #46607a; --accent-soft: #e8edf2; }
-.menu-special   { --accent: #c0392b; --accent-soft: #fbe9e7; }
-.menu-pharmacy  { --accent: #b9770e; --accent-soft: #fbf1e1; }
-.menu-financial { --accent: #8e44ad; --accent-soft: #f3e8f8; }
-.menu-setting   { --accent: #4b5563; --accent-soft: #eceef1; }
+/* สีประจำเมนู (โทนสว่างสำหรับพื้นมืด) */
+.menu-patient   { --accent: #38b2d6; --accent-soft: rgb(56 178 214 / 0.15); }
+.menu-document  { --accent: #8b90f5; --accent-soft: rgb(139 144 245 / 0.15); }
+.menu-lab       { --accent: #4cc98a; --accent-soft: rgb(76 201 138 / 0.15); }
+.menu-xray      { --accent: #9fb4cc; --accent-soft: rgb(159 180 204 / 0.15); }
+.menu-special   { --accent: #f2766a; --accent-soft: rgb(242 118 106 / 0.15); }
+.menu-pharmacy  { --accent: #f0b64e; --accent-soft: rgb(240 182 78 / 0.15); }
+.menu-financial { --accent: #c58ce6; --accent-soft: rgb(197 140 230 / 0.15); }
+.menu-setting   { --accent: #a7b0bd; --accent-soft: rgb(167 176 189 / 0.15); }
