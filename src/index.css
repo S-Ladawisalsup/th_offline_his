@@ -363,33 +363,9 @@ button { font: inherit; color: inherit; }
 }
 .text-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-/* =====================================================
-   ใบนำทาง (พิมพ์เท่านั้น)
-   ===================================================== */
-.print-slip { display: none; }
-
-@media print {
-  @page { size: 80mm auto; margin: 4mm; }
-  html { font-size: 12px; }
-  body { background: #fff; }
-  #root { display: none; }
-  .print-slip {
-    display: block;
-    color: #000;
-    font-family: 'Kanit', sans-serif;
-    font-weight: 300;
-  }
-  .print-slip h1 { font-size: 1.4rem; font-weight: 500; text-align: center; }
-  .slip-queue {
-    margin: 0.6rem 0;
-    padding: 0.5rem;
-    text-align: center;
-    border: 1px dashed #000;
-  }
-  .slip-queue span { display: block; }
-  .slip-queue strong { font-size: 2.6rem; font-weight: 600; }
-  .print-slip table { width: 100%; border-collapse: collapse; }
-  .print-slip th { text-align: left; font-weight: 500; padding: 0.15rem 0.5rem 0.15rem 0; white-space: nowrap; vertical-align: top; }
-  .print-slip td { padding: 0.15rem 0; }
-  .slip-time { margin-top: 0.6rem; font-size: 0.85rem; text-align: center; }
+.ac-option {
+  display: grid;
+  grid-template-columns: 7em 1fr auto;
+  gap: 0.8em;
+  width: 100%;
 }

@@ -1,12 +1,16 @@
 import { useMemo, useState } from 'react'
-import { createPortal } from 'react-dom'
 import Button from '@mui/material/Button'
 import TextField from '@mui/material/TextField'
 import MenuItem from '@mui/material/MenuItem'
+import Autocomplete from '@mui/material/Autocomplete'
+import Snackbar from '@mui/material/Snackbar'
+import Alert from '@mui/material/Alert'
 import { searchPatients, fullName } from '../../data/patients.js'
 import { counters, doctors } from '../../data/clinic.js'
 import PatientDetail from './PatientDetail.jsx'
-import PrintSlip from './PrintSlip.jsx'
+
+// จำนวนตัวอักษรขั้นต่ำก่อนแสดงรายการแนะนำ
+const MIN_CHARS = 3
 
 export default function PatientPanel({ onBack }) {
   const [query, setQuery] = useState('')
@@ -14,43 +18,39 @@ export default function PatientPanel({ onBack }) {
   const [patient, setPatient] = useState(null)
   const [counterId, setCounterId] = useState('')
   const [doctorId, setDoctorId] = useState('')
-  const [slip, setSlip] = useState(null)
+  const [printed, setPrinted] = useState(false)
+  const [acOpen, setAcOpen] = useState(false)
+
+  const enoughChars = query.trim().length >= MIN_CHARS
+  const suggestions = useMemo(() => (enoughChars ? searchPatients(query) : []), [query, enoughChars])
 
   const counterDoctors = useMemo(
     () => doctors.filter((d) => d.counterId === counterId),
     [counterId],
   )
 
-  function handleSearch(e) {
-    e.preventDefault()
-    const found = searchPatients(query)
-    setResults(found)
-    setPatient(found.length === 1 ? found[0] : null)
+  function selectPatient(p) {
+    setPatient(p)
     setCounterId('')
     setDoctorId('')
+  }
+
+  // ค้นหาจากข้อความ (กดปุ่มค้นหา หรือ Enter โดยไม่ได้เลือกจากรายการ)
+  function runSearch(text) {
+    const found = searchPatients(text)
+    setResults(found)
+    selectPatient(found.length === 1 ? found[0] : null)
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    if (query.trim()) runSearch(query)
   }
 
   function handleClear() {
     setQuery('')
     setResults(null)
-    setPatient(null)
-    setCounterId('')
-    setDoctorId('')
-  }
-
-  function handlePrint() {
-    const counter = counters.find((c) => c.id === counterId)
-    const doctor = doctors.find((d) => d.id === doctorId)
-    setSlip({
-      patient,
-      counter,
-      doctor,
-      // อักษรนำหน้าคิวตามลำดับเคาน์เตอร์ (A, B, C, ...) + เลขสุ่ม (mock)
-      queue: `${String.fromCharCode(65 + counters.indexOf(counter))}${Math.floor(Math.random() * 900) + 100}`,
-      printedAt: new Date(),
-    })
-    // รอให้ใบนำทาง render ก่อนสั่งพิมพ์
-    setTimeout(() => window.print(), 50)
+    selectPatient(null)
   }
 
   const canPrint = Boolean(patient && counterId && doctorId)
@@ -58,17 +58,54 @@ export default function PatientPanel({ onBack }) {
   return (
     <section className="panel patient-panel">
       {/* ---------- ส่วนที่ 1 (10): ค้นหา ---------- */}
-      <form className="pp-section pp-search" onSubmit={handleSearch}>
+      <form className="pp-section pp-search" onSubmit={handleSubmit}>
         <Button variant="outlined" color="inherit" onClick={onBack} className="back-btn">
           ‹ เมนูหลัก
         </Button>
-        <TextField
-          size="small"
+        <Autocomplete
+          freeSolo
           fullWidth
-          autoFocus
-          label="HN หรือ ชื่อ-นามสกุล ผู้ป่วย"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          size="small"
+          options={suggestions}
+          filterOptions={(x) => x} // กรองเองแล้วใน searchPatients
+          open={acOpen && enoughChars}
+          onOpen={() => setAcOpen(true)}
+          onClose={() => setAcOpen(false)}
+          inputValue={query}
+          onInputChange={(_, value, reason) => {
+            if (reason === 'reset') return
+            setQuery(value)
+            setAcOpen(true)
+          }}
+          value={null}
+          onChange={(_, value) => {
+            if (value && typeof value === 'object') {
+              setQuery(`${value.hn} ${fullName(value)}`)
+              setResults([value])
+              selectPatient(value)
+            } else if (typeof value === 'string' && value.trim()) {
+              runSearch(value)
+            }
+          }}
+          getOptionLabel={(p) => (typeof p === 'string' ? p : `${p.hn} ${fullName(p)}`)}
+          isOptionEqualToValue={(a, b) => a.hn === b.hn}
+          noOptionsText="ไม่พบผู้ป่วย"
+          renderOption={({ key, ...props }, p) => (
+            <li key={key} {...props}>
+              <span className="ac-option">
+                <span className="pp-hn">HN {p.hn}</span>
+                <span>{fullName(p)}</span>
+                <span className="pp-muted">{p.gender}</span>
+              </span>
+            </li>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              autoFocus
+              label="HN หรือ ชื่อ-นามสกุล ผู้ป่วย (พิมพ์อย่างน้อย 3 ตัวอักษร)"
+            />
+          )}
         />
         <Button type="submit" variant="contained" disabled={!query.trim()} className="search-btn">
           ค้นหา
@@ -85,7 +122,7 @@ export default function PatientPanel({ onBack }) {
         ) : results === null ? (
           <div className="pp-empty">
             <p>ค้นหาผู้ป่วยเพื่อแสดงข้อมูล</p>
-            <small>ตัวอย่าง: HN 6700001 – 6700004 หรือชื่อ “วงศ์ไทย”</small>
+            <small>ตัวอย่าง: พิมพ์ “670” หรือ “วงศ์” แล้วเลือกจากรายการ</small>
           </div>
         ) : results.length === 0 ? (
           <div className="pp-empty">
@@ -95,7 +132,7 @@ export default function PatientPanel({ onBack }) {
           <div className="pp-results">
             <p className="pp-results-title">พบ {results.length} รายการ — เลือกผู้ป่วย</p>
             {results.map((p) => (
-              <button key={p.hn} type="button" className="pp-result" onClick={() => setPatient(p)}>
+              <button key={p.hn} type="button" className="pp-result" onClick={() => selectPatient(p)}>
                 <span className="pp-hn">HN {p.hn}</span>
                 <span>{fullName(p)}</span>
                 <span className="pp-muted">{p.gender}</span>
@@ -140,18 +177,28 @@ export default function PatientPanel({ onBack }) {
             </MenuItem>
           ))}
         </TextField>
+        {/* mockup: ไม่ได้สั่งพิมพ์จริง แค่แจ้งเตือน */}
         <Button
           variant="contained"
           color="secondary"
           disabled={!canPrint}
-          onClick={handlePrint}
+          onClick={() => setPrinted(true)}
           className="print-btn"
         >
           Print
         </Button>
       </div>
 
-      {slip && createPortal(<PrintSlip {...slip} />, document.body)}
+      <Snackbar
+        open={printed}
+        autoHideDuration={2500}
+        onClose={() => setPrinted(false)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert severity="success" variant="filled" onClose={() => setPrinted(false)}>
+          ส่งพิมพ์ใบนำทางแล้ว (mockup)
+        </Alert>
+      </Snackbar>
     </section>
   )
 }
