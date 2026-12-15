@@ -5,7 +5,7 @@ import UserInfoBar from './components/UserInfoBar.jsx'
 import MenuGrid, { menus } from './components/MenuGrid.jsx'
 import PatientPanel from './modules/patient/PatientPanel.jsx'
 import DocumentPanel from './modules/document/DocumentPanel.jsx'
-import LabPanel from './modules/lab/LabPanel.jsx'
+import OrderPanel from './modules/OrderPanel.jsx'
 import PlaceholderPanel from './modules/PlaceholderPanel.jsx'
 
 // ข้อมูลผู้ใช้ตัวอย่าง (mock) — ภายหลังจะดึงจากระบบ login
@@ -21,7 +21,10 @@ const currentUser = {
 const modules = {
   patient: PatientPanel,
   document: DocumentPanel,
-  lab: LabPanel,
+  // Lab / X-Ray / Special Examination ใช้หน้าสั่งตรวจเดียวกัน ต่างกันที่รายการค้นหา
+  lab: (props) => <OrderPanel type="lab" {...props} />,
+  xray: (props) => <OrderPanel type="xray" {...props} />,
+  special: (props) => <OrderPanel type="special" {...props} />,
 }
 
 export default function App() {
@@ -32,7 +35,7 @@ export default function App() {
   if (activeId) {
     const Module = modules[activeId]
     content = Module ? (
-      <Module onBack={goHome} />
+      <Module key={activeId} onBack={goHome} />
     ) : (
       <PlaceholderPanel menu={menus.find((m) => m.id === activeId)} onBack={goHome} />
     )

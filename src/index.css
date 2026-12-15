@@ -50,6 +50,8 @@ button { font: inherit; color: inherit; }
   gap: calc(var(--w) * 0.022);
   font-size: calc(var(--w) * 0.016);
   overflow: hidden;
+  /* clip: ไม่ให้ถูก scroll ได้แม้โดย focus/scrollIntoView (ลายกราฟิกยื่นออกนอกจอ) */
+  overflow: clip;
   position: relative;
   isolation: isolate;
   color: var(--ink);
@@ -623,8 +625,25 @@ button { font: inherit; color: inherit; }
 
 .lab-table-wrap {
   padding: 0;
+  flex-direction: column;
   align-items: stretch;
-  overflow: auto;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* ส่วนรายการที่ scroll ได้ — ยืดเต็มพื้นที่ แถวรวมจึงอยู่ล่างสุดเสมอ */
+.lab-table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* แถวรวม: เว้นช่อง scrollbar เท่ากันเพื่อให้คอลัมน์ตรงกับตารางด้านบน */
+.lab-total {
+  flex: none;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
 }
 
 .lab-table {
@@ -632,7 +651,6 @@ button { font: inherit; color: inherit; }
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
-  align-self: flex-start;
 }
 
 .lab-table th,
@@ -666,10 +684,12 @@ button { font: inherit; color: inherit; }
   border-bottom: 0;
 }
 
-/* แถวรวมราคา: ติดด้านล่างของตารางเสมอ */
+/* แถวรวมราคา */
+.lab-total {
+  background: #16303d;
+  border-top: 1px solid #1f4a5e;
+}
 .lab-table tfoot td {
-  position: sticky;
-  bottom: 0;
   background: #16303d;
   border-top: 1px solid #1f4a5e;
   border-bottom: 0;
