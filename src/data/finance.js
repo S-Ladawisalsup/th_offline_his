@@ -8,25 +8,6 @@ export const hospital = {
   taxId: '0-9940-00123-45-6',
 }
 
-// หมวดค่าใช้จ่ายหลัก (หมวดละ 1 แถว) — แถวที่ title ว่างไว้ให้กรอกเอง
-export const chargeCategories = [
-  { key: 'service', title: 'ค่าบริการทางการแพทย์' },
-  { key: 'lab', title: 'ค่าตรวจทางห้องปฏิบัติการ (Lab)' },
-  { key: 'xray', title: 'ค่าเอกซเรย์ (X-Ray)' },
-  { key: 'special', title: 'ค่าตรวจพิเศษ' },
-  { key: 'drug', title: 'ค่ายาและเวชภัณฑ์' },
-  { key: 'other1', title: '' },
-  { key: 'other2', title: '' },
-]
-
-// ค่าใช้จ่ายตัวอย่างของแต่ละ HN (ใส่ให้อัตโนมัติเมื่อเลือกคนไข้)
-export const chargesByHn = {
-  6700001: { service: '150', lab: '1560', xray: '450', drug: '293' },
-  6700002: { service: '150', lab: '480', drug: '120' },
-  6700003: { service: '150', lab: '920', special: '1800', drug: '865', discount: { lab: '10' } },
-  6700004: { service: '100', xray: '350', drug: '185' },
-}
-
 export const defaultNote =
   'ใบเสร็จชั่วคราวนี้ใช้เป็นหลักฐานการชำระเงินชั่วคราวเท่านั้น โปรดนำมาแลกใบเสร็จรับเงินฉบับจริงภายใน 30 วัน'
 

@@ -5,22 +5,14 @@ import Autocomplete from '@mui/material/Autocomplete'
 import Snackbar from '@mui/material/Snackbar'
 import Alert from '@mui/material/Alert'
 import { patients, searchPatients, fullName } from '../../data/patients.js'
-import { chargeCategories, chargesByHn, defaultNote, calcRow } from '../../data/finance.js'
+import { defaultNote, calcRow } from '../../data/finance.js'
 import { formatBaht } from '../../data/orders.js'
 import ReceiptPreview from './ReceiptPreview.jsx'
 
+// ทุกแถวเริ่มว่าง (รายการ/ราคา/ส่วนลด กรอกเองทั้งหมด)
+const ROW_COUNT = 7
 const emptyRows = () =>
-  chargeCategories.map((c) => ({ key: c.key, title: c.title, price: '', discount: '' }))
-
-// แถวค่าใช้จ่ายของคนไข้: ใช้หัวข้อเดิม แล้วเติมราคา/ส่วนลดตัวอย่างของ HN นั้น
-function rowsFor(patient) {
-  const charges = chargesByHn[patient.hn] || {}
-  return emptyRows().map((r) => ({
-    ...r,
-    price: charges[r.key] || '',
-    discount: charges.discount?.[r.key] || '',
-  }))
-}
+  Array.from({ length: ROW_COUNT }, (_, i) => ({ key: `row-${i + 1}`, title: '', price: '', discount: '' }))
 
 let receiptSeq = 1024
 
@@ -44,17 +36,16 @@ export default function FinancePanel({ onBack }) {
     }
   }, [rows])
 
-  function selectPatient(p) {
-    setPatient(p)
-    setRows(p ? rowsFor(p) : emptyRows())
-  }
+  // เลือกผู้ป่วยแล้วเติมเฉพาะข้อมูลผู้ป่วย — ค่ารักษาไม่เติมอัตโนมัติ
+  const selectPatient = setPatient
 
   function updateRow(key, field, value) {
     setRows((prev) => prev.map((r) => (r.key === key ? { ...r, [field]: value } : r)))
   }
 
   function handleClear() {
-    selectPatient(null)
+    setPatient(null)
+    setRows(emptyRows())
     setNote(defaultNote)
   }
 
@@ -104,7 +95,7 @@ export default function FinancePanel({ onBack }) {
             ยอดสุทธิ <b>{formatBaht(summary.total)}</b> บาท
           </span>
 
-          <Button color="inherit" onClick={handleClear} disabled={!patient}>
+          <Button color="inherit" onClick={handleClear} disabled={!patient && !rows.some((r) => r.title || r.price || r.discount)}>
             ล้างข้อมูล
           </Button>
           {/* mockup: ไม่ได้สั่งพิมพ์จริง */}
