@@ -4,6 +4,7 @@ import theme from './theme.js'
 import UserInfoBar from './components/UserInfoBar.jsx'
 import MenuGrid, { menus } from './components/MenuGrid.jsx'
 import PatientPanel from './modules/patient/PatientPanel.jsx'
+import DocumentPanel from './modules/document/DocumentPanel.jsx'
 import PlaceholderPanel from './modules/PlaceholderPanel.jsx'
 
 // ข้อมูลผู้ใช้ตัวอย่าง (mock) — ภายหลังจะดึงจากระบบ login
@@ -18,6 +19,7 @@ const currentUser = {
 // เมนูที่มีหน้าจอแล้ว
 const modules = {
   patient: PatientPanel,
+  document: DocumentPanel,
 }
 
 export default function App() {

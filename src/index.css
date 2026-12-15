@@ -369,3 +369,244 @@ button { font: inherit; color: inherit; }
   gap: 0.8em;
   width: 100%;
 }
+
+/* =====================================================
+   Document: แบ่งแนวตั้ง 35 : 65
+   ===================================================== */
+.document-panel {
+  display: grid;
+  grid-template-columns: 35fr 65fr;
+  gap: calc(var(--w) * 0.012);
+}
+
+.doc-side,
+.doc-viewer {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--tile);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 0.9em;
+}
+
+.doc-side { padding: 0.9em; gap: 0.6em; }
+
+.doc-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.doc-tree-actions { display: flex; gap: 0.2em; }
+.doc-tree-actions .MuiButton-root { min-width: 0; padding-inline: 0.6em; white-space: nowrap; }
+
+.doc-tree-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0 -0.4em;
+  padding: 0 0.4em;
+}
+.doc-empty { color: var(--muted); text-align: center; margin-top: 2em; }
+
+/* ---------- tree ---------- */
+.doc-tree,
+.doc-tree ul { list-style: none; padding: 0; }
+
+.tree-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.35em 0.5em;
+  border: 0;
+  border-radius: 0.5em;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.3;
+}
+.tree-row:hover { background: rgb(255 255 255 / 0.05); }
+.tree-row.level-0 { font-weight: 500; font-size: 1.05em; }
+.tree-row.level-1 { padding-left: 1.6em; }
+.tree-row.level-2 { padding-left: 4.3em; font-size: 0.92em; }
+.tree-row.selected {
+  background: var(--primary-soft);
+  color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.tree-chevron {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+.tree-chevron.open { transform: rotate(90deg); }
+
+.tree-icon { flex: none; width: 1.3em; height: 1.3em; }
+.tree-icon.folder { color: #f0b64e; }
+.tree-icon.pdf { width: 1.45em; height: 1.45em; }
+
+.tree-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-label mark {
+  background: rgb(240 182 78 / 0.35);
+  color: inherit;
+  border-radius: 0.2em;
+}
+.tree-count {
+  font-size: 0.78em;
+  color: var(--muted);
+  padding: 0 0.5em;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.06);
+}
+
+/* ---------- viewer ---------- */
+.doc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.6em 0.9em;
+  border-bottom: 1px solid var(--line);
+}
+.doc-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.zoom-ctrl {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 0.6em;
+}
+.zoom-ctrl .MuiIconButton-root { font-size: 1.2em; width: 1.7em; height: 1.7em; color: var(--ink); }
+.zoom-value {
+  min-width: 4.2em;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 400;
+}
+.zoom-value:hover { color: var(--primary); }
+.doc-print-btn { flex: none; min-width: 7em !important; }
+
+.doc-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 1.2em;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.06) 1px, transparent 0) 0 0 / 1.2em 1.2em,
+    #0c1219;
+  border-radius: 0 0 0.9em 0.9em;
+}
+
+/* 100% = กว้าง 27% ของหน้าจอ; ทุกอย่างในหน้าเป็น em จึงซูมตาม --z */
+.pdf-zoom {
+  font-size: calc(var(--w) * 0.0045 * var(--z));
+  width: max-content;
+  margin: 0 auto;
+}
+
+/* ---------- หน้า PDF จำลอง (A4) ---------- */
+.pdf-page {
+  width: 60em;
+  min-height: 84.85em;
+  padding: 4.5em 5em 3em;
+  background: #fff;
+  color: #1d2733;
+  box-shadow: 0 0.6em 2.4em rgb(0 0 0 / 0.5);
+  display: flex;
+  flex-direction: column;
+  font-size: 1em;
+  line-height: 1.55;
+  color-scheme: light;
+}
+.pdf-head {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  padding-bottom: 1.2em;
+  border-bottom: 0.2em solid #0f6e8c;
+}
+.pdf-head strong { display: block; font-size: 1.5em; font-weight: 500; }
+.pdf-head span { font-size: 1.05em; color: #66758a; }
+.pdf-logo {
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0f6e8c;
+  color: #fff;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+.pdf-docno { margin-left: auto; text-align: right; font-size: 1em; color: #66758a; line-height: 1.3; }
+.pdf-docno b { color: #1d2733; font-weight: 500; }
+
+.pdf-title {
+  margin: 1.4em 0 1em;
+  text-align: center;
+  font-size: 2em;
+  font-weight: 500;
+}
+
+.pdf-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4em 2em;
+  padding: 1em 1.3em;
+  background: #f2f6f9;
+  border-radius: 0.6em;
+  font-size: 1.25em;
+}
+.pdf-info div { display: flex; gap: 0.6em; }
+.pdf-info dt { color: #66758a; min-width: 5.5em; }
+.pdf-info dd { font-weight: 400; }
+
+.pdf-body { margin-top: 1.8em; font-size: 1.3em; flex: 1; }
+.pdf-para { margin-bottom: 0.8em; text-indent: 2em; }
+
+.pdf-table { width: 100%; border-collapse: collapse; }
+.pdf-table th,
+.pdf-table td { padding: 0.5em 0.7em; border-bottom: 1px solid #dbe2ea; text-align: left; }
+.pdf-table th { background: #0f6e8c; color: #fff; font-weight: 400; }
+.pdf-table tr:nth-child(even) td { background: #f7f9fb; }
+
+.pdf-sign {
+  align-self: flex-end;
+  margin-top: 3em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.2em;
+  min-width: 16em;
+}
+.pdf-sign-line { width: 100%; border-bottom: 1px dotted #1d2733; margin-bottom: 0.4em; height: 2.5em; }
+.pdf-sign small { color: #66758a; }
+
+.pdf-footer {
+  margin-top: 2.5em;
+  padding-top: 0.8em;
+  border-top: 1px solid #dbe2ea;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95em;
+  color: #8b9bb0;
+}
